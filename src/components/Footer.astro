@@ -8,15 +8,15 @@ interface Props {
 }
 
 const {
-  logoSrc = "/images/logo.svg",
+  logoSrc = "/images/logo.png",
   email = "info@ethostrainingclub.it",
   whatsappNumber = "3773364103",
   address = "Viale dell'Industria 93, Trissino (VI)",
-  vatNumber = "IT04661550246 ",
+  vatNumber = "IT04661550246",
 } = Astro.props;
 
 const whatsappUrl = `https://wa.me/39${whatsappNumber}?text=${encodeURIComponent(
-  "Ciao! Vorrei maggiori informazioni su Ethos Training Club e sulle pre-iscrizioni."
+  "Ciao! Vorrei maggiori informazioni su Ethos Training Club e sul Pass Ethos a 29 €."
 )}`;
 ---
 
@@ -30,16 +30,21 @@ const whatsappUrl = `https://wa.me/39${whatsappNumber}?text=${encodeURIComponent
       
       <!-- Brand Column -->
       <div class="col-brand">
-        <a href="#" class="brand-link" aria-label="Torna all'inizio">
-          <span class="brand-title">ETHOS</span>
-          <span class="brand-sub">TRAINING CLUB</span>
+        <a href="/" class="brand-link" aria-label="Ethos Training Club Home">
+          <img 
+            src={logoSrc} 
+            alt="Ethos Training Club Logo" 
+            class="footer-logo"
+            loading="lazy"
+            decoding="async"
+          />
         </a>
         <p class="brand-desc">
-          Training Club focalizzato su Mini Class a numero chiuso e metodo TriFit. L'energia del piccolo gruppo, la precisione del Personal Training.
+          Training Club a Trissino focalizzato su Sala Pesi assistita, Mini Class a numero chiuso e metodo TriFit. L'energia del piccolo gruppo, la precisione del Personal Training.
         </p>
         <div class="status-indicator">
           <span class="dot-live"></span>
-          <span>Pre-Iscrizioni Founding Member Attive</span>
+          <span>Iscrizioni & Pass Prova Attivi</span>
         </div>
       </div>
 
@@ -47,11 +52,11 @@ const whatsappUrl = `https://wa.me/39${whatsappNumber}?text=${encodeURIComponent
       <div class="col-nav">
         <span class="col-heading">Navigazione</span>
         <ul class="nav-links">
-          <li><a href="#metodo">Il Metodo TriFit</a></li>
-          <li><a href="#club">Gli Spazi</a></li>
-          <li><a href="#offerta">Quote & Founding Member</a></li>
-          <li><a href="#faq">Domande Frequenti</a></li>
-          <li><a href="#preiscrizione">Pre-Iscrizione Online</a></li>
+          <li><a href="/">Home</a></li>
+          <li><a href="/#metodo">Il Metodo TriFit</a></li>
+          <li><a href="/#club">Gli Spazi</a></li>
+          <li><a href="/pass-ethos">Pass Ethos 29 €</a></li>
+          <li><a href="/#faq">Domande Frequenti</a></li>
         </ul>
       </div>
 
@@ -168,30 +173,22 @@ const whatsappUrl = `https://wa.me/39${whatsappNumber}?text=${encodeURIComponent
   .col-brand {
     display: flex;
     flex-direction: column;
+    align-items: flex-start;
   }
 
   .brand-link {
-    display: flex;
-    flex-direction: column;
+    display: inline-flex;
+    align-items: center;
     text-decoration: none;
-    line-height: 1;
     margin-bottom: 1.25rem;
   }
 
-  .brand-title {
-    font-family: 'Michroma', sans-serif;
-    font-size: 1.25rem;
-    font-weight: 700;
-    color: #ffffff;
-    letter-spacing: 0.05em;
-  }
-
-  .brand-sub {
-    font-size: 0.58rem;
-    font-weight: 600;
-    color: #069892;
-    letter-spacing: 0.25em;
-    margin-top: 0.25rem;
+  .footer-logo {
+    height: 56px;
+    width: auto;
+    max-width: 240px;
+    object-fit: contain;
+    display: block;
   }
 
   .brand-desc {
@@ -421,6 +418,10 @@ const whatsappUrl = `https://wa.me/39${whatsappNumber}?text=${encodeURIComponent
     .footer-grid {
       grid-template-columns: 1fr;
       gap: 2rem;
+    }
+
+    .footer-logo {
+      height: 46px;
     }
 
     .footer-bottom {

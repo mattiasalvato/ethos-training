@@ -1,30 +1,984 @@
 ---
 import Layout from '../layouts/Layout.astro';
-import ScarcityBanner from '../components/ScarcityBanner.astro';
-import Navbar from '../components/Navbar.astro';
-import Hero from '../components/Hero.astro';
+import MainNavbar from '../components/MainNavbar.astro';
 import TriFit from '../components/TriFit.astro';
 import Gallery from '../components/Gallery.astro';
-import Pricing from '../components/Pricing.astro';
-import LeadForm from '../components/LeadForm.astro';
-import Faq from '../components/Faq.astro';
 import Footer from '../components/Footer.astro';
+
+const whatsappNumber = "3773364103";
+// Sostituisci con il nome del file foto reale in public/images/ (es. /images/gym-preview.jpg)
+const backgroundImage = "/images/gym-preview.png";
+
+const whatsappUrl = `https://wa.me/39${whatsappNumber}?text=${encodeURIComponent(
+  "Ciao! Vorrei avere informazioni sui percorsi di allenamento di Ethos Training Club."
+)}`;
 ---
 
-<Layout title="Ethos Training Club | Pre-Iscrizioni Founding Member">
-  <Navbar maxSpots={30} />
+<Layout 
+  title="Ethos Training Club Trissino | Sala Pesi & Mini Class con PT"
+  description="Training Club a Trissino (Vicenza). Allenamento assistito in Sala Pesi e Mini Class a numero chiuso con Personal Trainer dedicato. Scopri il Metodo TriFit."
+>
+  <MainNavbar />
+
   <main>
-    <Hero 
-      promoPrice="660" 
-      fullPrice="1200" 
-      maxSpots={30} 
-      whatsappNumber="3773364103"
-    />
-    <TriFit />
-    <Gallery />
-    <Pricing maxSpots={30} promoPrice="660" fullPrice="1200" />
-    <LeadForm maxSpots={30} promoPrice="660" />
-    <Faq />
+    <!-- 1. HERO FULL-BLEND CON IMMAGINE DI SFONDO -->
+    <section class="hero-fullblend">
+      <img 
+        src={backgroundImage} 
+        alt="Sala Pesi Ethos Training Club Trissino" 
+        class="hero-bg-img"
+        loading="eager"
+        decoding="async"
+      />
+      <div class="hero-vignette"></div>
+      <div class="hero-bottom-fade"></div>
+      <div class="hero-accent-glow"></div>
+
+      <div class="hero-inner">
+        <div class="hero-kicker">
+          <span class="dot-live"></span>
+          <span>Ethos Training Club • Trissino (VI)</span>
+        </div>
+
+        <h1 class="hero-display-title">
+          Allenati con metodo.<br />
+          <span class="text-accent">Mai più lasciato solo.</span>
+        </h1>
+
+        <p class="hero-lead">
+          Sala pesi con supervisione costante e Mini Class a numero chiuso (max 10 persone).<br class="desktop-br" />
+          Un ambiente riservato dove ogni scheda, carico ed esecuzione sono seguiti dal vivo dai nostri coach.
+        </p>
+
+        <div class="hero-cta-group">
+          <a href="/pass-ethos" class="btn btn-solid btn-lg">
+            Prova il Club • Pass 29 €
+          </a>
+          <a href="#percorsi" class="btn btn-glass btn-lg">
+            Scopri i Percorsi
+          </a>
+        </div>
+
+        <p class="hero-micro-note">
+          Viale dell'Industria 93, Trissino • Valutazione iniziale e scheda personalizzata
+        </p>
+      </div>
+
+      <!-- Barra inferiore vetro-sfumata -->
+      <div class="hero-glass-bar">
+        <div class="container glass-grid">
+          <div class="glass-item">
+            <span class="glass-num">01</span>
+            <div class="glass-text">
+              <strong>Coach Sempre in Sala</strong>
+              <span>Assistenza continua su postura e tecnica</span>
+            </div>
+          </div>
+
+          <div class="glass-item">
+            <span class="glass-num">02</span>
+            <div class="glass-text">
+              <strong>Mini Class Max 10 Posti</strong>
+              <span>L'energia del gruppo, l'occhio del PT</span>
+            </div>
+          </div>
+
+          <div class="glass-item">
+            <span class="glass-num">03</span>
+            <div class="glass-text">
+              <strong>Programmazione Su Misura</strong>
+              <span>Zero schede standard, progressi reali</span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 2. IL METODO TRIFIT -->
+    <div id="metodo">
+      <TriFit />
+    </div>
+
+    <!-- 3. I PERCORSI DI ALLENAMENTO -->
+    <section id="percorsi" class="home-section home-dark-alt">
+      <div class="container">
+        <div class="section-head">
+          <span class="section-eyebrow">Come ci alleniamo</span>
+          <h2 class="section-title">I Percorsi <span class="text-accent">Ethos</span></h2>
+          <p class="section-subtitle">
+            Due modalità complementari, un unico standard qualitativo: qualità del movimento, progressione misurabile e zero abbandono.
+          </p>
+        </div>
+
+        <div class="paths-grid">
+          <article class="path-card">
+            <div class="path-top">
+              <span class="path-num">01</span>
+              <span class="path-tag">Individuale in Sala</span>
+            </div>
+            <h3 class="path-title">Sala Pesi Assistita</h3>
+            <p class="path-desc">
+              Allenamento con i pesi e macchinari selezionati, guidato da una scheda costruita sui tuoi obiettivi di forza, ipertrofia, ricomposizione corporea o postura.
+            </p>
+            <ul class="path-features">
+              <li><span>✓</span> Valutazione iniziale e definizione obiettivi</li>
+              <li><span>✓</span> Scheda personalizzata aggiornata periodicamente</li>
+              <li><span>✓</span> Correzioni tecniche costanti da parte dei coach in sala</li>
+            </ul>
+          </article>
+
+          <article class="path-card featured">
+            <div class="path-top">
+              <span class="path-num">02</span>
+              <span class="path-tag accent">Max 10 Persone</span>
+            </div>
+            <h3 class="path-title">Mini Class a Numero Chiuso</h3>
+            <p class="path-desc">
+              Sessioni di gruppo ristrette a massimo 10 partecipanti per garantire l'energia del team mantenendo l'occhio attento del Personal Trainer su ogni singolo allievo.
+            </p>
+            <ul class="path-features">
+              <li><span>✓</span> Rapporto massimo 1 trainer ogni 10 persone</li>
+              <li><span>✓</span> Adattamento degli esercizi al tuo livello fisico</li>
+              <li><span>✓</span> Prenotazione slot dedicata, zero attese</li>
+            </ul>
+          </article>
+
+          <article class="path-card">
+            <div class="path-top">
+              <span class="path-num">03</span>
+              <span class="path-tag">Su Misura</span>
+            </div>
+            <h3 class="path-title">Percorsi Personalizzati</h3>
+            <p class="path-desc">
+              Affiancamento mirato per chi riparte dopo uno stop, vuole migliorare la condizione atletica o cerca un supporto tecnico dedicato per massimizzare i risultati.
+            </p>
+            <ul class="path-features">
+              <li><span>✓</span> Anamnesi iniziale e analisi delle esigenze</li>
+              <li><span>✓</span> Monitoraggio costante dei progressi nel tempo</li>
+              <li><span>✓</span> Supporto diretto anche per valutazioni della composizione corporea</li>
+            </ul>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- 4. GLI SPAZI DEL CLUB -->
+    <div id="club">
+      <Gallery />
+    </div>
+
+    <!-- 4.5 IL TEAM / I FOUNDER -->
+    <section id="team" class="home-section home-dark-alt">
+      <div class="container">
+        <div class="section-head">
+          <span class="section-eyebrow">Chi c'è dietro Ethos</span>
+          <h2 class="section-title">I Founder <span class="text-accent">Ethos</span></h2>
+          <p class="section-subtitle">
+            Un progetto nato a Trissino dalla sinergia tra visione imprenditoriale, cura dell'ambiente e presenza costante in sala al fianco di chi si allena.
+          </p>
+        </div>
+
+        <article class="founders-feature-card">
+          <div class="founders-photo-col">
+            <img 
+              src="/images/team-founders.jpeg" 
+              alt="Sunny e Federico - Founder Ethos Training Club Trissino" 
+              class="founders-photo"
+              loading="lazy"
+            />
+          </div>
+
+          <div class="founders-info-col">
+            <div class="founder-block">
+              <span class="team-role-badge inline">Founder, Socio & Coach</span>
+              <h3 class="team-name">Sunny</h3>
+              <p class="team-bio">
+                Co-fondatore del club e guida tecnica in sala: segue in prima persona i colloqui iniziali, la programmazione su misura e gli allenamenti in Sala Pesi e Mini Class.
+              </p>
+            </div>
+
+            <div class="founder-divider"></div>
+
+            <div class="founder-block">
+              <span class="team-role-badge inline">Founder & Socio</span>
+              <h3 class="team-name">Federico</h3>
+              <p class="team-bio">
+                Co-fondatore e socio di Ethos Training Club: cura lo sviluppo del progetto, l'organizzazione della struttura e la qualità dell'esperienza offerta a ogni iscritto.
+              </p>
+            </div>
+          </div>
+        </article>
+      </div>
+    </section>
+
+    <!-- 5. BANNER PONTE VERSO PASS ETHOS 29 € -->
+    <section class="home-section">
+      <div class="container">
+        <div class="promo-banner">
+          <div class="promo-content">
+            <span class="section-eyebrow">Primo Ingresso</span>
+            <h2 class="promo-title">Vuoi provare il Club prima di iscriverti?</h2>
+            <p class="promo-text">
+              Attiva il <strong>Pass Ethos a 29 €</strong>: include colloquio tecnico iniziale, scheda personalizzata e allenamenti seguiti in Sala Pesi o nei Mini Gruppi. Nessun vincolo contrattuale.
+            </p>
+          </div>
+          <div class="promo-cta">
+            <a href="/pass-ethos" class="btn btn-solid">
+              Vai al Pass Ethos 29 €
+            </a>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 6. SEDE, ORARI & MAPPA -->
+    <section id="contatti" class="home-section home-dark-alt">
+      <div class="container">
+        <div class="contact-grid">
+          <div class="contact-info">
+            <span class="section-eyebrow">Dove Siamo</span>
+            <h2 class="section-title">Vieni a trovarci a <span class="text-accent">Trissino</span></h2>
+            <p class="section-subtitle align-left">
+              Passa in reception per conoscere i coach e vedere gli spazi, oppure scrivici su WhatsApp per fissare un appuntamento senza impegno.
+            </p>
+
+            <div class="info-cards">
+              <div class="info-row">
+                <span class="info-label">Indirizzo</span>
+                <strong class="info-val">Viale dell'Industria 93, 36070 Trissino (VI)</strong>
+              </div>
+              <div class="info-row">
+                <span class="info-label">WhatsApp & Telefono</span>
+                <a href={whatsappUrl} target="_blank" rel="noopener noreferrer" class="info-val link">
+                  +39 377 336 4103
+                </a>
+              </div>
+              <div class="info-row">
+                <span class="info-label">Email</span>
+                <a href="mailto:info@ethostrainingclub.it" class="info-val link">
+                  info@ethostrainingclub.it
+                </a>
+              </div>
+            </div>
+          </div>
+
+          <div class="hours-box">
+            <span class="offer-badge">Apertura Settimanale</span>
+            <h3 class="hours-title">Orari del Club</h3>
+            <ul class="hours-table">
+              <li>
+                <span>Lunedì – Venerdì</span>
+                <strong>07:00 – 21:00 <small>(Continuato)</small></strong>
+              </li>
+              <li>
+                <span>Sabato</span>
+                <strong>08:00 – 17:00</strong>
+              </li>
+              <li>
+                <span>Domenica</span>
+                <strong>09:00 – 13:00</strong>
+              </li>
+            </ul>
+            <a href={whatsappUrl} target="_blank" rel="noopener noreferrer" class="btn btn-outline btn-full">
+              Fissa un Appuntamento in Reception
+            </a>
+          </div>
+        </div>
+
+        <!-- Mappa Interattiva Dark-Mode -->
+        <div class="map-frame-wrap">
+          <iframe
+            title="Mappa Ethos Training Club Trissino"
+            src="https://maps.google.com/maps?q=Viale%20dell%27Industria%2093,%2036070%20Trissino%20VI&t=&z=15&ie=UTF8&iwloc=&output=embed"
+            width="100%"
+            height="340"
+            style="border:0;"
+            allowfullscreen=""
+            loading="lazy"
+            referrerpolicy="no-referrer-when-downgrade"
+          ></iframe>
+        </div>
+      </div>
+    </section>
   </main>
+
   <Footer />
 </Layout>
+
+<style>
+  .container {
+    position: relative;
+    max-width: 1120px;
+    margin: 0 auto;
+    width: 100%;
+    z-index: 5;
+  }
+
+  /* Hero Full-Blend Cinematografica */
+  .hero-fullblend {
+    position: relative;
+    min-height: calc(100vh - 78px);
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    background-color: #000000;
+    color: #ffffff;
+    font-family: 'Inter', sans-serif;
+    overflow: hidden;
+  }
+
+  .hero-bg-img {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    object-position: center 35%;
+    filter: contrast(108%) brightness(0.9);
+    opacity: 0.62;
+    z-index: 1;
+  }
+
+  .hero-vignette {
+    position: absolute;
+    inset: 0;
+    background: radial-gradient(
+      ellipse at center,
+      rgba(0, 0, 0, 0.32) 0%,
+      rgba(0, 0, 0, 0.72) 65%,
+      #000000 100%
+    );
+    z-index: 2;
+    pointer-events: none;
+  }
+
+  .hero-bottom-fade {
+    position: absolute;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    height: 45%;
+    background: linear-gradient(
+      to bottom,
+      rgba(0, 0, 0, 0) 0%,
+      rgba(0, 0, 0, 0.85) 65%,
+      #000000 100%
+    );
+    z-index: 3;
+    pointer-events: none;
+  }
+
+  .hero-accent-glow {
+    position: absolute;
+    top: 15%;
+    left: 50%;
+    transform: translateX(-50%);
+    width: 680px;
+    height: 320px;
+    background: radial-gradient(circle, rgba(6, 152, 146, 0.22) 0%, transparent 70%);
+    filter: blur(40px);
+    z-index: 2;
+    pointer-events: none;
+  }
+
+  .hero-inner {
+    position: relative;
+    z-index: 5;
+    max-width: 960px;
+    margin: auto auto;
+    padding: 5.5rem 1.5rem 3.5rem;
+    text-align: center;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+  }
+
+  .hero-kicker {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.55rem;
+    background: rgba(0, 0, 0, 0.55);
+    backdrop-filter: blur(8px);
+    border: 1px solid rgba(6, 152, 146, 0.45);
+    color: #e5e5e5;
+    padding: 0.4rem 1rem;
+    border-radius: 999px;
+    font-size: 0.74rem;
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: 0.12em;
+    margin-bottom: 1.75rem;
+  }
+
+  .dot-live {
+    width: 7px;
+    height: 7px;
+    background-color: #069892;
+    border-radius: 50%;
+    box-shadow: 0 0 10px #069892;
+  }
+
+  .hero-display-title {
+    font-family: 'Michroma', sans-serif;
+    font-size: clamp(2.1rem, 4.8vw, 3.85rem);
+    line-height: 1.15;
+    text-transform: uppercase;
+    letter-spacing: -0.02em;
+    margin: 0 0 1.5rem 0;
+    text-shadow: 0 6px 30px rgba(0, 0, 0, 0.8);
+  }
+
+  .text-accent {
+    color: #069892;
+    text-shadow: 0 0 28px rgba(6, 152, 146, 0.35);
+  }
+
+  .hero-lead {
+    font-size: clamp(1rem, 1.5vw, 1.15rem);
+    line-height: 1.65;
+    color: #e5e5e5;
+    max-width: 720px;
+    margin: 0 0 2.25rem 0;
+    text-shadow: 0 2px 14px rgba(0, 0, 0, 0.85);
+  }
+
+  .hero-cta-group {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 1rem;
+    flex-wrap: wrap;
+    width: 100%;
+  }
+
+  .btn {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    padding: 0.9rem 1.35rem;
+    font-family: 'Inter', sans-serif;
+    font-size: 0.85rem;
+    font-weight: 600;
+    text-transform: uppercase;
+    letter-spacing: 0.06em;
+    text-decoration: none;
+    border-radius: 0.35rem;
+    transition: all 0.2s ease;
+    cursor: pointer;
+  }
+
+  .btn-lg {
+    padding: 1.05rem 1.85rem;
+    font-size: 0.85rem;
+  }
+
+  .btn-full {
+    width: 100%;
+  }
+
+  .btn-solid {
+    background-color: #069892;
+    color: #000000;
+    border: 1px solid #069892;
+    font-weight: 700;
+  }
+
+  .btn-solid:hover {
+    background-color: #05807a;
+    box-shadow: 0 0 15px rgba(6, 152, 146, 0.4);
+  }
+
+  .btn-outline {
+    background-color: transparent;
+    color: #ffffff;
+    border: 1px solid #292929;
+  }
+
+  .btn-outline:hover {
+    border-color: #069892;
+    color: #069892;
+  }
+
+  .btn-glass {
+    background: rgba(15, 15, 15, 0.65);
+    backdrop-filter: blur(10px);
+    color: #ffffff;
+    border: 1px solid rgba(255, 255, 255, 0.22);
+  }
+
+  .btn-glass:hover {
+    border-color: #069892;
+    color: #069892;
+    background: rgba(6, 152, 146, 0.08);
+  }
+
+  .hero-micro-note {
+    margin: 1.25rem 0 0 0;
+    font-size: 0.78rem;
+    letter-spacing: 0.04em;
+    color: #b8b8b8;
+  }
+
+  .hero-glass-bar {
+    position: relative;
+    z-index: 5;
+    background: rgba(8, 8, 8, 0.72);
+    backdrop-filter: blur(14px);
+    border-top: 1px solid rgba(255, 255, 255, 0.09);
+    border-bottom: 1px solid #141414;
+    padding: 1.5rem 1.5rem;
+  }
+
+  .glass-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 2rem;
+  }
+
+  .glass-item {
+    display: flex;
+    align-items: baseline;
+    gap: 0.9rem;
+  }
+
+  .glass-num {
+    font-family: 'Michroma', sans-serif;
+    font-size: 1.05rem;
+    color: #069892;
+  }
+
+  .glass-text {
+    display: flex;
+    flex-direction: column;
+    gap: 0.2rem;
+  }
+
+  .glass-text strong {
+    font-size: 0.9rem;
+    color: #ffffff;
+  }
+
+  .glass-text span {
+    font-size: 0.8rem;
+    color: #9ca3af;
+    line-height: 1.4;
+  }
+
+  /* Sezioni Home */
+  .home-section {
+    padding: 5rem 1.5rem;
+    background-color: #000000;
+    border-top: 1px solid #141414;
+  }
+  .home-dark-alt { background-color: #060606; }
+
+  .section-head {
+    text-align: center;
+    max-width: 680px;
+    margin: 0 auto 3.25rem;
+  }
+  .section-eyebrow {
+    display: inline-block;
+    color: #069892;
+    font-size: 0.75rem;
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: 0.12em;
+    margin-bottom: 0.75rem;
+  }
+  .section-title {
+    font-family: 'Michroma', sans-serif;
+    font-size: clamp(1.5rem, 3vw, 2.2rem);
+    text-transform: uppercase;
+    margin: 0 0 0.9rem 0;
+    line-height: 1.25;
+  }
+  .section-subtitle {
+    color: #a3a3a3;
+    font-size: 0.95rem;
+    line-height: 1.6;
+    margin: 0;
+  }
+  .section-subtitle.align-left { text-align: left; }
+
+  .paths-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 1.5rem;
+  }
+  .path-card {
+    background: #0a0a0a;
+    border: 1px solid #1c1c1c;
+    border-radius: 0.5rem;
+    padding: 2rem;
+    display: flex;
+    flex-direction: column;
+    transition: border-color 0.2s ease, transform 0.2s ease;
+  }
+  .path-card:hover {
+    border-color: rgba(6, 152, 146, 0.45);
+    transform: translateY(-3px);
+  }
+  .path-card.featured {
+    border-color: rgba(6, 152, 146, 0.45);
+    border-top: 3px solid #069892;
+  }
+  .path-top {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 1.25rem;
+  }
+  .path-num {
+    font-family: 'Michroma', sans-serif;
+    font-size: 1rem;
+    color: #069892;
+  }
+  .path-tag {
+    font-size: 0.7rem;
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: 0.08em;
+    color: #8c8c8c;
+    background: #141414;
+    padding: 0.25rem 0.6rem;
+    border-radius: 0.2rem;
+  }
+  .path-tag.accent {
+    background: rgba(6, 152, 146, 0.15);
+    color: #069892;
+  }
+  .path-title {
+    font-family: 'Michroma', sans-serif;
+    font-size: 1.1rem;
+    text-transform: uppercase;
+    margin: 0 0 0.85rem 0;
+    line-height: 1.3;
+  }
+  .path-desc {
+    font-size: 0.88rem;
+    color: #999999;
+    line-height: 1.6;
+    margin: 0 0 1.5rem 0;
+  }
+  .path-features {
+    list-style: none;
+    padding: 1.25rem 0 0 0;
+    margin: auto 0 0 0;
+    border-top: 1px solid #161616;
+    display: flex;
+    flex-direction: column;
+    gap: 0.65rem;
+    font-size: 0.83rem;
+    color: #d4d4d4;
+  }
+  .path-features li {
+    display: flex;
+    align-items: flex-start;
+    gap: 0.5rem;
+  }
+  .path-features span {
+    color: #069892;
+    font-weight: 700;
+  }
+
+  .promo-banner {
+    background: linear-gradient(135deg, #0a0a0a 0%, #051618 100%);
+    border: 1px solid rgba(6, 152, 146, 0.45);
+    border-left: 4px solid #069892;
+    border-radius: 0.5rem;
+    padding: 2.5rem;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 2rem;
+  }
+  .promo-content { max-width: 640px; }
+  .promo-title {
+    font-family: 'Michroma', sans-serif;
+    font-size: clamp(1.25rem, 2.5vw, 1.75rem);
+    text-transform: uppercase;
+    margin: 0 0 0.75rem 0;
+    line-height: 1.3;
+  }
+  .promo-text {
+    color: #b8b8b8;
+    font-size: 0.95rem;
+    line-height: 1.6;
+    margin: 0;
+  }
+  .promo-text strong { color: #ffffff; }
+  .promo-cta { flex-shrink: 0; }
+
+  .contact-grid {
+    display: grid;
+    grid-template-columns: 1.15fr 1fr;
+    gap: 3rem;
+    align-items: start;
+  }
+  .info-cards {
+    display: flex;
+    flex-direction: column;
+    gap: 1.1rem;
+    margin-top: 2rem;
+  }
+  .info-row {
+    display: flex;
+    flex-direction: column;
+    gap: 0.25rem;
+    padding-bottom: 1rem;
+    border-bottom: 1px solid #161616;
+  }
+  .info-label {
+    font-size: 0.7rem;
+    text-transform: uppercase;
+    letter-spacing: 0.08em;
+    color: #737373;
+  }
+  .info-val {
+    font-size: 0.95rem;
+    color: #ffffff;
+    text-decoration: none;
+  }
+  .info-val.link:hover { color: #069892; }
+
+  .hours-box {
+    background: #0a0a0a;
+    border: 1px solid #1f1f1f;
+    border-radius: 0.5rem;
+    padding: 2rem;
+  }
+  .offer-badge {
+    font-size: 0.72rem;
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: 0.08em;
+    color: #069892;
+  }
+  .hours-title {
+    font-family: 'Michroma', sans-serif;
+    font-size: 1.2rem;
+    text-transform: uppercase;
+    margin: 0.4rem 0 1.5rem 0;
+  }
+  .hours-table {
+    list-style: none;
+    padding: 0;
+    margin: 0 0 1.75rem 0;
+    display: flex;
+    flex-direction: column;
+    gap: 0.9rem;
+  }
+  .hours-table li {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding-bottom: 0.8rem;
+    border-bottom: 1px solid #161616;
+    font-size: 0.88rem;
+  }
+  .hours-table li span { color: #a3a3a3; }
+  .hours-table li strong { color: #ffffff; }
+  .hours-table li small {
+    color: #069892;
+    font-size: 0.7rem;
+    text-transform: uppercase;
+  }
+
+/* Sezione Team (Card Unica Affiancata) */
+  .founders-feature-card {
+    display: grid;
+    grid-template-columns: 1.05fr 1fr;
+    background: #0a0a0a;
+    border: 1px solid #1f1f1f;
+    border-top: 3px solid #069892;
+    border-radius: 0.5rem;
+    overflow: hidden;
+  }
+
+  .founders-photo-col {
+    position: relative;
+    background-color: #111111;
+    min-height: 380px;
+  }
+
+  .founders-photo {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    object-position: center 22%;
+    display: block;
+  }
+
+  .founders-info-col {
+    padding: 2.5rem;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    gap: 1.75rem;
+  }
+
+  .founder-block {
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+  }
+
+  .team-role-badge.inline {
+    position: static;
+    margin-bottom: 0.65rem;
+    background: rgba(6, 152, 146, 0.14);
+    border: 1px solid rgba(6, 152, 146, 0.4);
+    color: #069892;
+    font-size: 0.68rem;
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: 0.08em;
+    padding: 0.3rem 0.65rem;
+    border-radius: 0.25rem;
+  }
+
+  .team-name {
+    font-family: 'Michroma', sans-serif;
+    font-size: 1.15rem;
+    text-transform: uppercase;
+    color: #ffffff;
+    margin: 0 0 0.5rem 0;
+  }
+
+  .team-bio {
+    font-size: 0.88rem;
+    color: #9ca3af;
+    line-height: 1.6;
+    margin: 0;
+  }
+
+  .founder-divider {
+    height: 1px;
+    width: 100%;
+    background-color: #1a1a1a;
+  }
+
+  @media (max-width: 860px) {
+    .founders-feature-card {
+      grid-template-columns: 1fr;
+    }
+
+    .founders-photo-col {
+      aspect-ratio: 4 / 3;
+      min-height: 280px;
+    }
+
+    .founders-info-col {
+      padding: 1.75rem;
+    }
+  }
+
+  .team-card:hover {
+    border-color: rgba(6, 152, 146, 0.5);
+    transform: translateY(-4px);
+  }
+
+  .team-photo-wrap {
+    position: relative;
+    aspect-ratio: 4 / 5;
+    background-color: #111111;
+    overflow: hidden;
+    border-bottom: 1px solid #1a1a1a;
+  }
+
+  .team-photo {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    object-position: center top;
+    filter: contrast(105%);
+    transition: transform 0.4s ease;
+  }
+
+  .team-card:hover .team-photo {
+    transform: scale(1.04);
+  }
+
+  .team-role-badge {
+    position: absolute;
+    left: 1rem;
+    bottom: 1rem;
+    background: rgba(0, 0, 0, 0.82);
+    backdrop-filter: blur(8px);
+    border: 1px solid rgba(6, 152, 146, 0.45);
+    color: #069892;
+    font-size: 0.68rem;
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: 0.08em;
+    padding: 0.3rem 0.65rem;
+    border-radius: 0.25rem;
+  }
+
+  .team-body {
+    padding: 1.5rem;
+  }
+
+  .team-name {
+    font-family: 'Michroma', sans-serif;
+    font-size: 1.05rem;
+    text-transform: uppercase;
+    color: #ffffff;
+    margin: 0 0 0.6rem 0;
+  }
+
+  .team-bio {
+    font-size: 0.86rem;
+    color: #9ca3af;
+    line-height: 1.6;
+    margin: 0;
+  }
+
+  /* Mappa Dark-Mode */
+  .map-frame-wrap {
+    margin-top: 2.5rem;
+    border-radius: 0.5rem;
+    overflow: hidden;
+    border: 1px solid #1f1f1f;
+    background-color: #0a0a0a;
+  }
+
+  .map-frame-wrap iframe {
+    display: block;
+    filter: invert(90%) hue-rotate(180deg) contrast(95%);
+  }
+
+  @media (max-width: 960px) {
+    .team-grid {
+      grid-template-columns: repeat(2, 1fr);
+    }
+  }
+
+  @media (max-width: 600px) {
+    .team-grid {
+      grid-template-columns: 1fr;
+    }
+  }
+
+  @media (max-width: 960px) {
+    .paths-grid { grid-template-columns: 1fr; }
+    .contact-grid { grid-template-columns: 1fr; gap: 2rem; }
+    .promo-banner { flex-direction: column; align-items: flex-start; }
+  }
+
+  @media (max-width: 860px) {
+    .hero-fullblend { min-height: auto; }
+    .hero-inner { padding: 4.25rem 1.25rem 3rem; }
+    .desktop-br { display: none; }
+    .glass-grid { grid-template-columns: 1fr; gap: 1.25rem; }
+  }
+
+  @media (max-width: 600px) {
+    .path-card, .promo-banner, .hours-box { padding: 1.4rem; }
+  }
+
+  @media (max-width: 540px) {
+    .hero-cta-group .btn { width: 100%; }
+  }
+</style>
